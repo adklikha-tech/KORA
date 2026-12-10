@@ -204,6 +204,7 @@ The product direction is:
 - [20 - FAQ](20%20-%20FAQ.html)
 - [21 - Agentic AI and Kora Agents](21%20-%20Agents.html)
 - [22 - Agent Infrastructure](22%20-%20Agent%20Infrastructure.html)
+- [23 - Kora Server, Resource Machine, and Agent Setup](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html)
 - [Database Settings](Database%20Settings.html)
 - [AI Screen Control Activities](Activities/AI%20Screen%20Control/README.html)
 - [System Activities](Activities/System/README.html)
@@ -285,5 +286,9 @@ Administrators:
 [Architecture](04%20-%20Architecture.html)
 
 Robot VM setup:
+
+[Kora Server, Resource Machine, and Agent Setup](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html)
+
+Technical reference:
 
 [Distributed Control Room and VM Robot Setup](Distributed%20Control%20Room%20and%20VM%20Robot%20Setup.html)

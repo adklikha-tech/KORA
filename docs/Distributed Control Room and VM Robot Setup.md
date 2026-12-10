@@ -8,6 +8,8 @@ layout: default
 
 This MVP lets Kora run with a central Control Room server and one or more VM robot resources.
 
+For a complete installer-based walkthrough that also covers AI Settings, flow assignment, and published agent chat, see [Kora Server, Resource Machine, and Agent Setup](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html).
+
 ## Architecture
 
 ```text
@@ -32,7 +34,7 @@ Start Kora Control Room on a server reachable by robot VMs.
 Example URL:
 
 ```text
-http://KORA-SERVER:8000
+http://KORA-SERVER:8765
 ```
 
 Recommended: set a shared robot token in Control Room:
@@ -51,12 +53,12 @@ $env:KORA_ROBOT_TOKEN="change-this-shared-token"
 
 If both are present, the Control Room saved setting is used first. Every robot VM must use the same token.
 
-Open the firewall for the Control Room port, for example TCP `8000`.
+Open the firewall for the Control Room port, TCP `8765`.
 
 From the VM, test:
 
 ```powershell
-Invoke-WebRequest http://KORA-SERVER:8000/api/health
+Invoke-WebRequest http://KORA-SERVER:8765/api/health
 ```
 
 ## 2. Configure each robot VM
@@ -66,7 +68,7 @@ Copy `robot.env.example` to `robot.env` in the Kora application folder.
 Example:
 
 ```text
-KORA_CONTROL_ROOM_URL=http://KORA-SERVER:8000
+KORA_CONTROL_ROOM_URL=http://KORA-SERVER:8765
 KORA_ROBOT_TOKEN=change-this-shared-token
 KORA_ROBOT_NAME=VM-Robot-01
 ```
@@ -117,5 +119,6 @@ When you click Run or a schedule fires:
 
 - UI automation requires an active Windows user session on the VM.
 - The service can run in the background, but desktop/browser actions must be performed by `KoraUserAgent`.
-- This MVP sends logs and output variables back to Control Room. File artifact upload, screenshots, package deployment, and advanced robot assignment rules are future improvements.
+- Assignment rules under **Control Room > Robots** can route a flow to a named robot or a robot with matching capabilities.
+- This MVP sends logs and output variables back to Control Room. File artifact upload, screenshots, and package deployment remain future improvements.
 - For production, use HTTPS, unique robot tokens, locked-down firewall rules, and a dedicated robot Windows account.

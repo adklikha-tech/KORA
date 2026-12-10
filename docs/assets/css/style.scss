@@ -210,6 +210,25 @@ textarea {
   gap: 24px;
 }
 
+.nav-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.nav-actions .button {
+  min-height: 42px;
+  padding: 0.62rem 0.9rem;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.nav-trial {
+  border-color: rgba(8, 115, 111, 0.32);
+  color: var(--teal-700);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -1720,6 +1739,162 @@ textarea {
   color: var(--gray-600);
 }
 
+.trial-page-body {
+  background: var(--gray-50);
+}
+
+.lead-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(520px, 1.2fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.lead-form-intro {
+  padding-top: 18px;
+}
+
+.lead-form-intro h2 {
+  max-width: 520px;
+  margin: 8px 0 16px;
+  color: var(--navy-950);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.lead-form-intro > p {
+  color: var(--gray-600);
+  line-height: 1.75;
+}
+
+.lead-benefits {
+  display: grid;
+  margin: 28px 0;
+  padding: 0;
+  gap: 14px;
+  list-style: none;
+}
+
+.lead-benefits li {
+  position: relative;
+  padding-left: 30px;
+  color: var(--navy-700);
+  line-height: 1.55;
+}
+
+.lead-benefits li::before {
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  color: var(--teal-700);
+  background: var(--teal-100);
+  content: "\2713";
+  font-size: 0.76rem;
+  font-weight: 900;
+  line-height: 21px;
+  text-align: center;
+}
+
+.lead-contact-note {
+  padding-top: 22px;
+  border-top: 1px solid var(--gray-200);
+  font-size: 0.9rem;
+}
+
+.lead-form {
+  position: relative;
+  padding: 36px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.lead-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lead-field {
+  display: grid;
+  gap: 8px;
+}
+
+.lead-field-wide {
+  grid-column: 1 / -1;
+}
+
+.lead-field span {
+  color: var(--navy-800);
+  font-size: 0.84rem;
+  font-weight: 750;
+}
+
+.lead-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--gray-300);
+  border-radius: 9px;
+  color: var(--navy-900);
+  background: var(--white);
+  font: inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.lead-field input:focus {
+  border-color: var(--teal-500);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(11, 139, 132, 0.12);
+}
+
+.newsletter-consent {
+  display: grid;
+  margin: 24px 0 0;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  color: var(--navy-700);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.newsletter-consent input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--teal-600);
+}
+
+.lead-privacy-note {
+  margin: 18px 0 0;
+  color: var(--gray-500);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.lead-submit {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.lead-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.trial-thanks .hero-actions {
+  justify-content: center;
+}
+
 .docs-shell {
   display: grid;
   width: min(1500px, 100%);
@@ -2221,6 +2396,16 @@ textarea {
     width: 100%;
   }
 
+  .nav-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav-actions .button {
+    width: 100%;
+  }
+
   .hero {
     padding-top: 70px;
   }
@@ -2325,6 +2510,11 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  .lead-form-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
   .footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2393,6 +2583,18 @@ textarea {
   .marketing-card-grid,
   .blog-list {
     grid-template-columns: 1fr;
+  }
+
+  .lead-form {
+    padding: 24px 20px;
+  }
+
+  .lead-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-field-wide {
+    grid-column: auto;
   }
 
   .blog-hero {

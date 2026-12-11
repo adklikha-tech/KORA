@@ -7,6 +7,7 @@ docs_root: /docs
 author: Kora
 lang: en
 theme: jekyll-theme-cayman
+recaptcha_site_key: 6Lc_T0UuAAAAAAYEN4Png9OSz8yZ_Dis9eHuGkpN
 
 plugins:
   - jekyll-optional-front-matter

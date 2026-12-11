@@ -1901,6 +1901,105 @@ textarea {
   margin: 24px 0 0;
 }
 
+.improvement-fields {
+  margin: 24px 0 0;
+  padding: 22px;
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  background: #f7faf9;
+}
+
+.improvement-fields legend {
+  padding: 0 8px;
+  color: var(--navy-800);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.improvement-heading {
+  display: flex;
+  margin-bottom: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.improvement-heading p,
+.improvement-heading span {
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 0.74rem;
+}
+
+.improvement-heading span {
+  white-space: nowrap;
+  font-weight: 750;
+}
+
+.improvement-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.improvement-options label {
+  display: flex;
+  min-height: 46px;
+  padding: 11px 12px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #c8d3d1;
+  border-radius: 8px;
+  color: var(--navy-800);
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.improvement-options label:hover {
+  border-color: var(--teal-500);
+}
+
+.improvement-options label:has(input:checked) {
+  border-color: var(--teal-600);
+  background: rgba(223, 245, 242, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(8, 115, 111, 0.16);
+}
+
+.improvement-options label:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.improvement-options input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--teal-600);
+}
+
+.improvement-options span {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.improvement-error {
+  min-height: 1em;
+  margin: 9px 0 0;
+  color: #a12e2e;
+  font-size: 0.74rem;
+  font-weight: 650;
+}
+
+.lead-captcha {
+  display: flex;
+  margin-top: 24px;
+  min-height: 78px;
+  align-items: center;
+  overflow: hidden;
+}
+
 .student-consent input,
 .newsletter-consent input {
   width: 18px;
@@ -2460,6 +2559,20 @@ textarea {
 
   .trial-v2 .lead-form {
     padding: 28px 22px;
+  }
+
+  .improvement-options {
+    grid-template-columns: 1fr;
+  }
+
+  .improvement-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .lead-captcha {
+    transform-origin: left top;
   }
 
   .trial-product-preview figcaption {

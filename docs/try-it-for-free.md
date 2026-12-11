@@ -135,6 +135,45 @@ page_class: marketing-page
           <input type="text" name="Organization" autocomplete="organization" maxlength="160" required>
         </label>
 
+        <label class="lead-field">
+          <span>Industry</span>
+          <select name="Industry" required>
+            <option value="" selected disabled>Select your industry</option>
+            <option>Banking and financial services</option>
+            <option>Business process outsourcing or shared services</option>
+            <option>Education and research</option>
+            <option>Energy and utilities</option>
+            <option>Government and public sector</option>
+            <option>Healthcare</option>
+            <option>Logistics and transportation</option>
+            <option>Manufacturing</option>
+            <option>Professional services</option>
+            <option>Retail and e-commerce</option>
+            <option>Technology</option>
+            <option>Telecommunications</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label class="lead-field">
+          <span>Department</span>
+          <select name="Department" required>
+            <option value="" selected disabled>Select your department</option>
+            <option>Executive or strategy</option>
+            <option>Operations</option>
+            <option>Information technology</option>
+            <option>Automation or RPA</option>
+            <option>Finance and accounting</option>
+            <option>Human resources</option>
+            <option>Procurement</option>
+            <option>Customer service</option>
+            <option>Risk and compliance</option>
+            <option>Sales and marketing</option>
+            <option>Research and development</option>
+            <option>Other</option>
+          </select>
+        </label>
+
         <label class="lead-field lead-field-wide" id="other-role-field" hidden>
           <span>Other role</span>
           <input type="text" name="Other role" maxlength="120" disabled>
@@ -178,6 +217,22 @@ page_class: marketing-page
         </label>
       </div>
 
+      <fieldset class="improvement-fields" id="improvement-fields">
+        <legend>Which areas would you most like to improve?</legend>
+        <div class="improvement-heading">
+          <p>Select up to two options</p>
+          <span id="improvement-count" aria-live="polite">0 of 2 selected</span>
+        </div>
+        <div class="improvement-options">
+          <label><input type="checkbox" name="Improvement areas" value="Strategic"><span>Strategic</span></label>
+          <label><input type="checkbox" name="Improvement areas" value="Operational"><span>Operational</span></label>
+          <label><input type="checkbox" name="Improvement areas" value="Monitoring"><span>Monitoring</span></label>
+          <label><input type="checkbox" name="Improvement areas" value="Development"><span>Development</span></label>
+          <label><input type="checkbox" name="Improvement areas" value="Compliance"><span>Compliance</span></label>
+        </div>
+        <p class="improvement-error" id="improvement-error" aria-live="polite"></p>
+      </fieldset>
+
       <label class="student-consent">
         <input type="checkbox" id="student-toggle" name="Student" value="Yes">
         <span>I'm a student</span>
@@ -206,6 +261,12 @@ page_class: marketing-page
         <span>I would like to receive Kora product news, release updates, and occasional automation insights.</span>
       </label>
 
+      {% if site.recaptcha_site_key %}
+      <div class="lead-captcha">
+        <div class="g-recaptcha" data-sitekey="{{ site.recaptcha_site_key }}"></div>
+      </div>
+      {% endif %}
+
       <p class="lead-privacy-note">By submitting, you agree that Kora may store these details and use them to respond to your request. Newsletter messages will be sent only when the option above is selected.</p>
 
       <button class="button button-primary lead-submit" type="submit"><span>Request free access</span><b aria-hidden="true">→</b></button>
@@ -228,6 +289,10 @@ page_class: marketing-page
   </div>
 </section>
 
+{% if site.recaptcha_site_key %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endif %}
+
 <script>
   (function () {
     var role = document.getElementById('trial-role');
@@ -236,6 +301,10 @@ page_class: marketing-page
     var studentToggle = document.getElementById('student-toggle');
     var studentFields = document.getElementById('student-fields');
     var studentInputs = studentFields.querySelectorAll('input, textarea');
+    var improvementFields = document.getElementById('improvement-fields');
+    var improvementOptions = Array.prototype.slice.call(improvementFields.querySelectorAll('input[type="checkbox"]'));
+    var improvementCount = document.getElementById('improvement-count');
+    var improvementError = document.getElementById('improvement-error');
 
     function updateOtherRole() {
       var show = role.value === 'Other';
@@ -264,6 +333,21 @@ page_class: marketing-page
     });
     studentToggle.addEventListener('change', updateStudentFields);
 
+    function updateImprovementOptions(showError) {
+      var selected = improvementOptions.filter(function (option) { return option.checked; });
+      var atLimit = selected.length >= 2;
+      improvementOptions.forEach(function (option) {
+        option.disabled = atLimit && !option.checked;
+      });
+      improvementCount.textContent = selected.length + ' of 2 selected';
+      improvementOptions[0].setCustomValidity(selected.length ? '' : 'Select at least one area to improve.');
+      improvementError.textContent = showError && !selected.length ? 'Select at least one area to improve.' : '';
+    }
+
+    improvementOptions.forEach(function (option) {
+      option.addEventListener('change', function () { updateImprovementOptions(false); });
+    });
+
     var revealItems = document.querySelectorAll('[data-trial-reveal]');
     if ('IntersectionObserver' in window) {
       var observer = new IntersectionObserver(function (entries) {
@@ -280,7 +364,13 @@ page_class: marketing-page
     }
 
     var leadForm = document.querySelector('.lead-form');
-    leadForm.addEventListener('submit', function () {
+    leadForm.addEventListener('submit', function (event) {
+      updateImprovementOptions(true);
+      if (!leadForm.checkValidity()) {
+        event.preventDefault();
+        leadForm.reportValidity();
+        return;
+      }
       var submitButton = leadForm.querySelector('.lead-submit');
       submitButton.disabled = true;
       submitButton.querySelector('span').textContent = 'Sending request...';
@@ -288,5 +378,6 @@ page_class: marketing-page
 
     updateOtherRole();
     updateStudentFields();
+    updateImprovementOptions(false);
   }());
 </script>

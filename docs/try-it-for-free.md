@@ -28,11 +28,9 @@ page_class: marketing-page
       <p class="lead-contact-note">Prefer email? Contact <a href="mailto:ad.k.likha@gmail.com?subject=Kora%20Free%20Access%20Request">ad.k.likha@gmail.com</a>.</p>
     </div>
 
-    <form class="lead-form" action="https://formsubmit.co/ad.k.likha@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New Kora Try it for Free request">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://adklikha-tech.github.io/KORA/docs/try-it-for-free-thanks.html">
+    <form class="lead-form" action="https://script.google.com/macros/s/AKfycbzX-YgEajxp64cxSJcOJpKdzRiWK4r5ExScS_GaPl77R9IAouRCurIy6wdgz0AphCR5qw/exec" method="POST">
       <input type="hidden" name="Request type" value="Try Kora for Free">
+      <input type="hidden" name="Source page" value="https://adklikha-tech.github.io/KORA/docs/try-it-for-free.html">
       <label class="lead-honeypot" aria-hidden="true">Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
 
       <div class="lead-form-grid">
@@ -177,7 +175,7 @@ page_class: marketing-page
         <span>I would like to receive Kora product news, release updates, and occasional automation insights.</span>
       </label>
 
-      <p class="lead-privacy-note">By submitting, you agree that Kora may use these details to respond to your request. Newsletter messages will be sent only when the option above is selected. Form delivery is processed by FormSubmit.</p>
+      <p class="lead-privacy-note">By submitting, you agree that Kora may store these details and use them to respond to your request. Newsletter messages will be sent only when the option above is selected.</p>
 
       <button class="button button-primary lead-submit" type="submit">Send request</button>
     </form>

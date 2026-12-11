@@ -6,32 +6,63 @@ page_class: marketing-page
 ---
 {% assign docs_root = site.docs_root %}
 
-<section class="marketing-page-hero trial-page-hero">
-  <div class="section-shell">
-    <p class="eyebrow">Try Kora for Free</p>
-    <h1>Start exploring governed automation</h1>
-    <p>Share a few details and the Kora team will contact you about getting started with agents, low-code RPA workflows, and resource machines.</p>
+<section class="marketing-page-hero trial-page-hero trial-v2">
+  <div class="section-shell trial-hero-shell">
+    <div class="trial-hero-copy">
+      <p class="eyebrow trial-reveal">Free evaluation access</p>
+      <h1 class="trial-reveal trial-delay-1">Turn AI intent into <span>governed business execution.</span></h1>
+      <p class="trial-hero-lede trial-reveal trial-delay-2">Build and evaluate AI agents, deterministic workflows, and resource-machine execution in one Windows-first platform. Start with a practical use case and scale when the process is ready.</p>
+      <div class="trial-capabilities trial-reveal trial-delay-3" aria-label="Kora platform capabilities">
+        <span>Windows-first</span>
+        <span>Low-code automation</span>
+        <span>Human approvals</span>
+        <span>Auditable execution</span>
+      </div>
+    </div>
+
+    <div class="trial-execution-path trial-reveal trial-delay-4" aria-label="From understanding to execution">
+      <div><strong>01</strong><span>Understand</span><small>Agents interpret context</small></div>
+      <i aria-hidden="true"></i>
+      <div><strong>02</strong><span>Approve</span><small>People keep control</small></div>
+      <i aria-hidden="true"></i>
+      <div><strong>03</strong><span>Execute</span><small>RPA performs the work</small></div>
+      <i aria-hidden="true"></i>
+      <div><strong>04</strong><span>Trace</span><small>Every action is recorded</small></div>
+    </div>
   </div>
 </section>
 
-<section class="marketing-page-body trial-page-body">
+<section class="marketing-page-body trial-page-body trial-v2">
   <div class="section-shell lead-form-layout">
-    <div class="lead-form-intro">
-      <p class="section-kicker">Access request</p>
-      <h2>Tell us about your automation goals</h2>
-      <p>Use this form for evaluation access, proof-of-concept discussions, or questions about deploying Kora in your Windows environment.</p>
-      <ul class="lead-benefits">
-        <li>Explore AI agents with approved automation tools.</li>
-        <li>Build deterministic desktop and browser workflows.</li>
-        <li>Start on one Windows machine and add resources as needed.</li>
-      </ul>
-      <p class="lead-contact-note">Prefer email? Contact <a href="mailto:ad.k.likha@gmail.com?subject=Kora%20Free%20Access%20Request">ad.k.likha@gmail.com</a>.</p>
+    <div class="lead-form-intro" data-trial-reveal>
+      <p class="section-kicker">Your first Kora evaluation</p>
+      <h2>Prove one process. Build the path to scale.</h2>
+      <p>Tell us what you want to automate. We will help you identify a focused starting point across agents, workflows, approvals, and resource machines.</p>
+
+      <div class="trial-outcomes">
+        <div><strong>01</strong><span><b>Shape the use case</b><small>Define the goal, systems, rules, and required human decisions.</small></span></div>
+        <div><strong>02</strong><span><b>Build the execution</b><small>Combine AI understanding with deterministic desktop and browser steps.</small></span></div>
+        <div><strong>03</strong><span><b>Run with control</b><small>Review approvals, robot activity, schedules, queues, and audit history.</small></span></div>
+      </div>
+
+      <div class="trial-scale-note">
+        <span>Start on one machine</span>
+        <p>Add Control Room and resource machines as operational demand grows.</p>
+      </div>
+
+      <p class="lead-contact-note">Prefer a direct conversation? <a href="mailto:ad.k.likha@gmail.com?subject=Kora%20Free%20Access%20Request">Email the Kora team</a>.</p>
     </div>
 
-    <form class="lead-form" action="https://script.google.com/macros/s/AKfycbzX-YgEajxp64cxSJcOJpKdzRiWK4r5ExScS_GaPl77R9IAouRCurIy6wdgz0AphCR5qw/exec" method="POST">
+    <form class="lead-form" action="https://script.google.com/macros/s/AKfycbzX-YgEajxp64cxSJcOJpKdzRiWK4r5ExScS_GaPl77R9IAouRCurIy6wdgz0AphCR5qw/exec" method="POST" data-trial-reveal>
       <input type="hidden" name="Request type" value="Try Kora for Free">
       <input type="hidden" name="Source page" value="https://adklikha-tech.github.io/KORA/docs/try-it-for-free.html">
       <label class="lead-honeypot" aria-hidden="true">Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+
+      <div class="lead-form-heading">
+        <p class="section-kicker">Request access</p>
+        <h2>Tell us where you are starting</h2>
+        <p>Share the essentials. The Kora team will follow up about evaluation access and your initial automation goal.</p>
+      </div>
 
       <div class="lead-form-grid">
         <label class="lead-field lead-field-wide">
@@ -177,8 +208,23 @@ page_class: marketing-page
 
       <p class="lead-privacy-note">By submitting, you agree that Kora may store these details and use them to respond to your request. Newsletter messages will be sent only when the option above is selected.</p>
 
-      <button class="button button-primary lead-submit" type="submit">Send request</button>
+      <button class="button button-primary lead-submit" type="submit"><span>Request free access</span><b aria-hidden="true">→</b></button>
     </form>
+  </div>
+</section>
+
+<section class="trial-product-band trial-v2" data-trial-reveal>
+  <div class="section-shell trial-product-layout">
+    <div class="trial-product-copy">
+      <p class="section-kicker">Built for real operations</p>
+      <h2>Move from a designed workflow to accountable execution.</h2>
+      <p>Kora brings process design, agents, robots, scheduling, queues, approvals, and run history into one governed environment.</p>
+      <a href="{{ docs_root | append: '/05%20-%20Features.html' | relative_url }}">Explore the platform <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="trial-product-preview">
+      <img src="{{ docs_root | append: '/images/process-designer.png' | relative_url }}" alt="Kora Process Designer showing an automation workflow">
+      <figcaption><span>Process Designer</span><small>Low-code orchestration with deterministic execution</small></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -217,6 +263,29 @@ page_class: marketing-page
       }
     });
     studentToggle.addEventListener('change', updateStudentFields);
+
+    var revealItems = document.querySelectorAll('[data-trial-reveal]');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(function (item) { observer.observe(item); });
+    } else {
+      revealItems.forEach(function (item) { item.classList.add('is-visible'); });
+    }
+
+    var leadForm = document.querySelector('.lead-form');
+    leadForm.addEventListener('submit', function () {
+      var submitButton = leadForm.querySelector('.lead-submit');
+      submitButton.disabled = true;
+      submitButton.querySelector('span').textContent = 'Sending request...';
+    });
+
     updateOtherRole();
     updateStudentFields();
   }());

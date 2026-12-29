@@ -6,7 +6,24 @@ layout: default
 
 # Installation Guide
 
-## Development Or Local Desktop Install
+## Windows installer
+
+Download [KoraSetup.exe](installer-output/KoraSetup.exe). Choose the role that matches this machine:
+
+| Setup option | Use it for |
+| --- | --- |
+| Kora Studio | Design and run flows on a local desktop. |
+| Control Room Server | Host the central API, schedules, queues and jobs. |
+| Robot / Resource Machine | Connect a Windows worker using Kora Robot Manager. |
+| Full installation | Install Studio, the server and robot components together. |
+
+For a robot, choose **Install for all users** and keep the default Program Files location. Open **Kora Robot Manager** from the Start menu. The packaged installer does not require a separate Python environment.
+
+[Server and Robot Manager walkthrough](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html) | [Troubleshooting](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html#troubleshooting)
+
+## Developer setup from source
+
+The commands below are for a source checkout, not a packaged installation.
 
 1. Install Python dependencies:
 
@@ -83,17 +100,11 @@ See:
 
 ## Robot Runtime
 
-For unattended setup:
-
-- `run_robot_service.bat`
-- `install_robot_service.bat`
-- `run_user_agent.bat`
-
-See:
+For installed robots, use **Kora Robot Manager** to save the connection, validate the token, install the service and start both components. See:
 
 - [Kora Server, Resource Machine, and Agent Setup](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html)
-- [Robot Service and User Agent.md](Robot%20Service%20and%20User%20Agent.html)
-- [Distributed Control Room and VM Robot Setup.md](Distributed%20Control%20Room%20and%20VM%20Robot%20Setup.html)
+- [Robot Service and User Agent](Robot%20Service%20and%20User%20Agent.html)
+- [Distributed Control Room and VM Robot Setup](Distributed%20Control%20Room%20and%20VM%20Robot%20Setup.html)
 
 ## Optional Shared Database Drivers
 

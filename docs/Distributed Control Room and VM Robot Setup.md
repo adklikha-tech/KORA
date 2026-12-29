@@ -29,64 +29,15 @@ The Control Room owns flows, schedules, queues, robot jobs, and run logs. The VM
 
 ## 1. Configure the Control Room server
 
-Start Kora Control Room on a server reachable by robot VMs.
-
-Example URL:
-
-```text
-http://KORA-SERVER:8765
-```
-
-Recommended: set a shared robot token in Control Room:
-
-```text
-Control Room > Robots > Setup Helper > Robot API token
-```
-
-Save the token there, then copy the same value into each robot VM `robot.env`.
-
-Alternative: set a token before starting the server:
-
-```powershell
-$env:KORA_ROBOT_TOKEN="change-this-shared-token"
-```
-
-If both are present, the Control Room saved setting is used first. Every robot VM must use the same token.
-
-Open the firewall for the Control Room port, TCP `8765`.
-
-From the VM, test:
-
-```powershell
-Invoke-WebRequest http://KORA-SERVER:8765/api/health
-```
+Install **Control Room Server** and launch **Kora Control Room Server**. Under **Robots > Setup Helper**, generate and save a robot token for a new deployment. Reuse the existing shared token when adding machines. Restrict access to approved clients on the private network.
 
 ## 2. Configure each robot VM
 
-Copy `robot.env.example` to `robot.env` in the Kora application folder.
-
-Example:
-
-```text
-KORA_CONTROL_ROOM_URL=http://KORA-SERVER:8765
-KORA_ROBOT_TOKEN=change-this-shared-token
-KORA_ROBOT_NAME=VM-Robot-01
-```
-
-If `KORA_CONTROL_ROOM_URL` is present, `KoraRobotService` and `KoraUserAgent` run in remote robot mode.
+Install **Robot / Resource Machine** for all users in Program Files. Open **Kora Robot Manager** and enter the server base URL, a unique robot name and the shared token. Select **Test connection**, **Validate token**, then **Save settings**. Repeat for every robot. No shared database or manual settings file is required for remote polling.
 
 ## 3. Start the VM robot components
 
-On the VM, start:
-
-```text
-run_robot_service.bat
-run_user_agent.bat
-```
-
-`KoraRobotService` sends service heartbeat to Control Room.
-
-`KoraUserAgent` must run inside the logged-in Windows user session. It handles browser, desktop, mouse, keyboard, screen, Excel, and other UI automation.
+Select **Install** for the Robot Service if needed, then **Start all**. Keep the Windows robot account signed in for interactive automation. Run diagnostics and check both heartbeats. If either is offline, use the [connection troubleshooting checklist](23%20-%20Kora%20Server,%20Resource%20Machine,%20and%20Agent%20Setup.html#troubleshooting).
 
 ## 4. Confirm in Control Room
 
@@ -121,4 +72,4 @@ When you click Run or a schedule fires:
 - The service can run in the background, but desktop/browser actions must be performed by `KoraUserAgent`.
 - Assignment rules under **Control Room > Robots** can route a flow to a named robot or a robot with matching capabilities.
 - This MVP sends logs and output variables back to Control Room. File artifact upload, screenshots, and package deployment remain future improvements.
-- For production, use HTTPS, unique robot tokens, locked-down firewall rules, and a dedicated robot Windows account.
+- Use an approved HTTPS endpoint, restricted network access and a dedicated robot Windows account. The current token is shared; coordinate any rotation across all robots.

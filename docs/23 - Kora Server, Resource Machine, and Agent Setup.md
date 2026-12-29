@@ -8,7 +8,11 @@ description: A beginner-friendly guide to installing a Kora Control Room server,
 
 # Kora Server, Resource Machine, and Agent Setup
 
-This guide configures Kora across two Windows machines or virtual machines:
+This guide configures Kora on one Windows Control Room server and one or more Windows resource machines. Start with one robot, then repeat Part 2 for each additional machine.
+
+[Set up Robot Manager](#part-2-configure-the-resource-machine) | [Troubleshoot a connection](#troubleshooting)
+
+The roles are:
 
 ```text
 Control Room server
@@ -41,21 +45,10 @@ Do not publish robot tokens, AI API keys, agent embed tokens, or other credentia
 ### 1. Install Kora
 
 1. Sign in to the Control Room server.
-2. Run `KoraSetup.exe`.
-3. Complete the installer.
-4. Open the Kora installation folder. The usual locations are:
+2. Run **KoraSetup.exe** and choose **Control Room Server**. Choose **Full installation** if this machine also needs Studio and the robot components.
+3. Finish installation and open **Start > Kora Control Room Server** (`KoraControlRoom.exe`).
 
-```text
-C:\Program Files\Kora
-```
-
-or:
-
-```text
-C:\Users\Administrator\AppData\Local\Programs\Kora
-```
-
-5. Start `KoraControlRoom.exe`.
+For upgrades, use the same current installer on the server and all robots. See [Installation, upgrades and logs](#installation-upgrades-and-logs) before replacing a running installation.
 
 Use `KoraControlRoom.exe` for the central server. It listens on port `8765` and accepts connections from authorized resource machines. The ordinary `Kora.exe` desktop shortcut is intended for local single-machine use.
 
@@ -90,13 +83,13 @@ Where-Object {
 Select-Object InterfaceAlias, IPAddress
 ```
 
-Record the private address, for example `172.31.46.152`. Use the current address from your environment rather than copying the example.
+Record the private address, for example `192.168.10.20`. Use the current address from your environment rather than copying the example.
 
 Closing Kora or restarting Windows does not normally change the VM's primary private IP. Replacing or recreating the VM may change it.
 
 ### 4. Allow network access
 
-Allow the following connection in the Windows Firewall and the cloud or data-center network controls:
+These are **network settings for your administrator**, not PowerShell commands. Allow the following connection in the Windows Firewall and the cloud or data-center network controls:
 
 ```text
 Protocol: TCP
@@ -105,11 +98,11 @@ Source: resource machine private IP
 Destination: Control Room private IP
 ```
 
-Restrict the source to approved resource machines. Do not expose port `8765` to the entire internet.
+Restrict the source to approved resource machines. The default HTTP connection is unencrypted. Use a trusted private test network or an approved HTTPS endpoint. Do not expose port `8765` to the entire internet.
 
 ### 5. Configure AI Settings
 
-In Kora:
+Skip this step for workflows that do not use AI. In Kora:
 
 1. Open **Control Room > AI Settings**.
 2. Select the provider.
@@ -121,6 +114,8 @@ The AI API key remains on the Control Room server. Do not copy it to the resourc
 
 ### 6. Generate the robot token
 
+If a token already exists, reuse the securely stored value. Replacing it affects all connected robots. For a new deployment:
+
 1. Open **Control Room > Robots**.
 2. Find **Setup Helper > Robot API token**.
 3. Select **Generate token**.
@@ -131,100 +126,52 @@ Kora copies the newly generated value when browser clipboard access is available
 
 ## Part 2: Configure the Resource Machine
 
-### 7. Install Kora
+### 7. Install Robot Manager
 
-1. Sign in to the Windows account that will run automation.
-2. Run the same `KoraSetup.exe`.
-3. Select **Start Kora User Agent when this Windows user signs in**.
-4. Complete the installation.
+1. Sign in to the resource VM with the Windows account that will run automation.
+2. Run the same **KoraSetup.exe**. Choose **Install for all users**, approve the administrator prompt, and use the default **Program Files** folder.
+3. Select **Robot / Resource Machine**. **Full installation** also includes the robot components.
+4. Open **Start > Kora Robot Manager**. No Python installation, PowerShell startup script, or manual `robot.env` editing is needed.
 
-The Robot Service can run without a desktop window. The User Agent must run inside the logged-in Windows session for interactive UI automation.
+### 8. Enter the connection details
 
-### 8. Configure `robot.env`
+| Robot Manager field | What to enter |
+| --- | --- |
+| Control Room URL | The server's base address, for example `http://192.168.10.20:8765`. Use your server's actual private address. Do not append `/api/health` or an agent link. |
+| Robot name | A unique, stable name, such as `Finance-Robot-01`. Use this same name in assignment rules. A blank name defaults to `KoraUserAgent-<computer-name>`. |
+| API token | Paste the **robot token** saved in step 6, not the AI provider key, license key, or agent embed token. |
 
-Open `robot.env` from the Kora installation folder and enter:
+**Do not leave the URL blank for a remote robot.** Saving a blank URL switches to local execution and clears the stored server token. Changing servers requires entering a token again.
 
-```text
-KORA_CONTROL_ROOM_URL=http://CONTROL-ROOM-PRIVATE-IP:8765
-KORA_ROBOT_TOKEN=PASTE-THE-SAVED-ROBOT-TOKEN
-KORA_ROBOT_NAME=PH-Robot
-```
+### 9. Verify and save
 
-Example only:
+1. Select **Test connection**. Look for a TCP port and latency, then **Control Room API: Healthy**. This check does not validate the token.
+2. Select **Validate token**. Expect **API token: Valid**. This checks authentication without claiming a job. Heartbeats may still be offline before startup.
+3. Select **Save settings** and approve the Windows prompt if shown. Wait for the saved confirmation. The Manager protects the token on this machine. Configure each VM separately; do not copy a protected settings file between machines.
 
-```text
-KORA_CONTROL_ROOM_URL=http://172.31.46.152:8765
-KORA_ROBOT_TOKEN=your-private-generated-token
-KORA_ROBOT_NAME=PH-Robot
-```
+If a check fails, go to [Troubleshooting](#troubleshooting). A successful connection check alone does not mean the robot is ready.
 
-Do not include angle brackets around the values. Save the file beside `KoraRobotService.exe` and `KoraUserAgent.exe`.
+### 10. Install and start the service
 
-### 9. Test the network
+1. In **Robot components**, find **Kora Robot Service**.
+2. If it says **Not installed**, select **Install** and approve the Windows prompt. Skip this if already installed.
+3. Enable **Start when Windows starts** if desired. Installing the service and starting it are separate operations.
 
-From the resource machine, run:
+### 11. Start the interactive worker
 
-```powershell
-Test-NetConnection CONTROL-ROOM-PRIVATE-IP -Port 8765
-```
+1. In **Kora User Agent**, enable **Start when I sign in** under the account that will run UI automation.
+2. Select **Start all**. Both components should show **Running**. The User Agent does not open a separate window.
+3. Keep the robot account signed in with a usable desktop. Starting the Windows service does not sign a user in.
 
-The required result is:
+After saving changes to an already running robot, wait for jobs to finish, then use **Restart** on each running component. **Start all** does not reload settings in an already running process.
 
-```text
-TcpTestSucceeded : True
-```
+### 12. Verify the correct machine
 
-Then test the Control Room API:
+1. In Robot Manager, select **Run diagnostics**. Check **Service heartbeat: Online**, **Agent heartbeat: Online**, and **Windows session: Active**.
+2. On the server, open **Control Room > Robots > Refresh**. Look for `KoraRobotService-<computer-name>` and the named User Agent. Check their latest heartbeats, not just the summary cards.
+3. Repeat steps 7 through 12 for each additional resource machine with a different robot name.
 
-```powershell
-Invoke-RestMethod "http://CONTROL-ROOM-PRIVATE-IP:8765/api/health"
-```
-
-If the TCP test fails, correct the IP address, start `KoraControlRoom.exe`, and ask the network administrator to verify the firewall, security group, route, and network ACL.
-
-### 10. Install the Robot Service
-
-From the Kora installation folder, run:
-
-```text
-install_robot_service.bat
-```
-
-Approve the Administrator prompt. This installs `KoraRobotService` as an automatic Windows service and starts it.
-
-Do not double-click `KoraRobotService.exe` directly. A Windows service executable started interactively reports that it could not connect to the service controller.
-
-### 11. Start the User Agent
-
-Run:
-
-```text
-KoraUserAgent.exe
-```
-
-The User Agent is silent and does not open a normal window. Confirm that `KoraUserAgent.exe` appears under **Task Manager > Details**. Start only one copy.
-
-The log is stored under:
-
-```text
-Kora installation folder\logs\user-agent.log
-```
-
-### 12. Confirm the resource is online
-
-On the Control Room server:
-
-1. Open **Control Room > Robots**.
-2. Select **Refresh**.
-3. Wait up to 45 seconds.
-
-Confirm that:
-
-```text
-Robot Service: Online
-User Agent: Online
-Resource name: PH-Robot
-```
+**Running** is a Windows status. **Online** means Control Room received a recent heartbeat. Allow up to 45 seconds for an old heartbeat to expire. The Manager refreshes local status every 5 seconds and saved remote diagnostics every 15 seconds when there are no pending edits.
 
 ## Part 3: Create and Route an Agent
 
@@ -246,7 +193,7 @@ Published agent chat does not ask end users to choose a robot. Configure routing
 1. Open **Control Room > Robots**.
 2. Find **Assignment Rules**.
 3. Add a rule for a flow used by the agent.
-4. Assign the named resource, such as `PH-Robot`.
+4. Assign the named resource, such as `Finance-Robot-01`.
 5. Enable and save the rule.
 6. Repeat for each agent flow that must run on that resource.
 
@@ -284,7 +231,7 @@ http://CONTROL-ROOM-PRIVATE-IP:8765/api/embed/GENERATED-EMBED-TOKEN
 Example structure:
 
 ```text
-http://172.31.46.152:8765/api/embed/GENERATED-EMBED-TOKEN
+http://192.168.10.20:8765/api/embed/GENERATED-EMBED-TOKEN
 ```
 
 Do not change the token after `/embed/`. Open the modified URL in Edge or Chrome on the resource machine or another authorized workstation. The full Kora desktop application does not need to be open on that workstation.
@@ -305,30 +252,81 @@ For production access, place Control Room behind an approved HTTPS hostname, aut
 
 ## Daily Startup Checklist
 
-On the Control Room server:
+1. Start **Kora Control Room Server** on the server and keep it running.
+2. Sign in to the robot account. Open **Kora Robot Manager** from Start or double-click its tray icon.
+3. Check both components. Use **Start all** if needed, then **Run diagnostics**. Verify both heartbeats before running a job.
 
-1. Start `KoraControlRoom.exe`.
-2. Confirm `http://127.0.0.1:8765/api/health` returns `ok`.
+Closing the Manager window hides it in the tray when available. **Exit Manager** closes the Manager, not the workers. Use **Stop all** only after active work has finished. The User Agent can stay in **Stopping** while finishing a job.
 
-On the resource machine:
+## Troubleshooting
 
-1. Sign in to the configured Windows robot account.
-2. Confirm `KoraRobotService` is running in Windows Services.
-3. Confirm one `KoraUserAgent.exe` process is running.
-4. Confirm both resources are online in Control Room.
+Start on the **resource VM**. Select **Test connection** separately from **Validate token**. Note the last successful row, then follow the matching section. A later automatic check may also display a message.
 
-Keep the resource machine logged in and available for browser and desktop automation.
+### "Check the server address, firewall and TLS settings"
 
-## Common Errors
+The TCP connection opened, but an HTTP request failed or timed out. This is not proof of a blocked port or an invalid token.
 
-| Error or symptom | Meaning | Action |
-| --- | --- | --- |
-| `getaddrinfo failed` | The Control Room hostname in `robot.env` is invalid. | Replace a placeholder hostname with the real private IP or approved DNS name. |
-| `WinError 10060` | The Control Room host or port is unreachable. | Start Control Room and verify the IP, TCP `8765`, firewall, security group, routes, and ACLs. |
-| `401 Invalid robot token` | The token does not match Control Room. | Paste the same saved token into `robot.env`, save it, and restart both robot components. |
-| Robot Service online, User Agent offline | The background service connected, but the interactive worker did not. | Start `KoraUserAgent.exe` in the logged-in robot account and inspect `user-agent.log`. |
-| Both resources offline | Neither robot component can report to Control Room. | Check `robot.env`, network access, token, processes, and logs. |
-| Agent URL works only on Control Room | The URL uses `127.0.0.1`. | Replace `127.0.0.1` with the Control Room private IP or approved hostname. |
+1. Check the URL scheme. The packaged server uses **HTTP** on port **8765** by default. Use **HTTPS** only with a configured TLS endpoint and the correct hostname and port. Do not bypass certificate checks.
+2. If **Control Room API** is not healthy, run the local and remote checks below. Robot Manager uses a five-second HTTP timeout. If the 15-second test works only after a long delay, check whether Control Room is still starting or the server is overloaded.
+3. If **Control Room API** is healthy but **Validate token** fails, the health request succeeded. Check that the server was updated and any reverse proxy forwards `GET /api/robots/diagnostics` and the robot token header. Do not put the token in a URL or screenshot.
+
+### Check the server locally
+
+On the **Control Room server**, open PowerShell. Run these two commands:
+
+```powershell
+Invoke-RestMethod "http://127.0.0.1:8765/api/health" -TimeoutSec 15
+Get-NetTCPConnection -LocalPort 8765 -State Listen |
+    Select-Object LocalAddress, LocalPort, OwningProcess
+```
+
+- **No listener / unable to connect:** start **Kora Control Room Server**, not the Studio shortcut. Check the installed role if `KoraControlRoom.exe` is missing. Wait for startup and retry locally before changing network rules.
+- **Only 127.0.0.1:** remote VMs cannot reach a loopback-only listener. Check the server launch mode. The default packaged server normally shows `0.0.0.0`. Do not enter that address in Robot Manager.
+- **Listener present but no healthy Kora response:** check the owning process ID in **Task Manager > Details**. Verify it belongs to Kora and that the server responds before testing from another VM.
+
+### Check the connection from the resource VM
+
+Run this in PowerShell on the **robot**, not on the server. Enter the actual server private IP or DNS name when prompted, without the protocol or port. These commands test the default private HTTP deployment.
+
+```powershell
+$server = Read-Host "Control Room private IP or hostname"
+Test-NetConnection -ComputerName $server -Port 8765
+Invoke-RestMethod "http://${server}:8765/api/health" -TimeoutSec 15
+```
+
+| Result | What to do next |
+| --- | --- |
+| `TcpTestSucceeded : False` or `WinError 10060` | Confirm the server IP and local checks. Verify Windows Firewall on the server and ask the network admin to check the VM security groups, routes and network ACLs. Testing the server from itself does not prove the robot can reach it. |
+| `PingSucceeded : False` but TCP succeeds | ICMP ping is not required. Continue to the API health check. |
+| TCP succeeds but health fails | Verify HTTP versus HTTPS, the port owner and any proxy. Compare the same health request on both machines. |
+| Health returns `ok`, `online`, `Kora` | Return to Robot Manager and select **Validate token**. Health alone does not test authentication. |
+
+**Message for your administrator** (send as text, not a PowerShell command):
+
+> Please allow TCP 8765 from the robot VM's private IP or security group to the Control Room VM's private IP. Please check both the network rules and Windows Firewall. No public access is needed.
+
+### Authentication and offline robots
+
+| Symptom | Next step |
+| --- | --- |
+| `getaddrinfo failed` or cannot resolve hostname | Replace `CONTROL-ROOM-SERVER` or another placeholder with the real private IP or DNS hostname. Save and restart both components. |
+| Invalid token (401) | Re-enter the saved robot token. Validate, save and restart. Do not rotate a shared token just to troubleshoot one machine. |
+| Set a token in Control Room first (409) | Generate and save a robot token on the server, then configure each authorized robot. |
+| Update Control Room (404) | Install the matching server build and restart the server. Check proxy routing if already updated. |
+| Components running, heartbeats offline | Check that the URL is not blank, settings were saved and both components restarted. Check **View logs**. Verify the server and robot versions and the exact machine and agent names. |
+| Service online, agent offline | Sign in as the robot user. Start the User Agent from Manager. Verify the desktop session and check the User Agent log. |
+| Agent online but job stays queued | Check the target robot name, assignment rules and required capabilities. Confirm the intended user session is available. |
+| Chat works only on the server | Replace the loopback host in the embed link as described in step 16. Never use an embed link as the Robot Manager URL. |
+
+### Installation, upgrades and logs
+
+- **Before upgrading:** let jobs finish, select **Stop all** on the robot, confirm both components stop, and select **Exit Manager**. Close the server during its maintenance window. Update the server first, then each robot using the same installer. Recheck settings and heartbeats.
+- **Missing Manager or executable:** confirm the installation role and folder. Older per-user installs may be under `%LOCALAPPDATA%\Programs\Kora`. For the service, install for all users under Program Files. If Manager reports **Different installation**, have an administrator check the service executable path in Windows Services before reinstalling.
+- **Error 1063 / StartServiceCtrlDispatcher:** do not double-click `KoraRobotService.exe`. Use **Install** and **Start** in Robot Manager.
+- **No User Agent window or multiple processes:** the worker runs silently. Check Manager before starting another copy. For legacy copies, finish jobs and close old workers before upgrading.
+- **Missing `_internal\pypdfium2_raw\version.json`:** reinstall the complete current package in the intended folder. Do not copy individual EXEs from another installation.
+- **Settings overridden:** Windows robot environment variables can take precedence. Ask the administrator to review old overrides before saving again.
+- **Logs:** use **View logs > Robot Service** or **User Agent**. File locations include the installation folder's `logs` directory and `%LOCALAPPDATA%\Kora\logs` for the account running the component. Share only redacted errors, the time, which machine failed, and the last successful diagnostic. Never share the settings file or credentials.
 
 ## Related Guides
 
